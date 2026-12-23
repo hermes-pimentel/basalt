@@ -106,10 +106,9 @@ inline uint64_t grouped_bytes(int bits, int64_t rows, int64_t K) {
 /// Bytes of an MXFP8 matrix [rows][K] (K a multiple of 128): per 128 values 4 UE8M0 scales, then 128 E4M3 codes.
 inline uint64_t mx8_bytes(int64_t rows, int64_t K) { return (uint64_t) rows * (uint64_t) (K / 128) * 132; }
 
-/// The text model's weight format from the tensor table (`p.geo` and `p.tensors` read): `p.mx8` when the embedding is
-/// MXFP8. An 8-bit pack must then hold every text matrix as MXFP8 of the geometry's shape (the gate and up projections
-/// stacked as ffn_gate_up) and none of an NVFP4 pack's tensor scales, input scales, separate gate or up, or STQ
-/// tensors: false with the first offender in `err`. Any other pack is left to the loader.
+/// Detect MXFP8 or grouped text from the embedding and first block. Both use stacked gate/up weights.
+/// Check every matrix's type, shape and length, rejecting separate scales and STQ tensors.
+/// Other formats are left to the loader.
 bool text_table(Pack& p, std::string& err);
 
 /// Opens the pack and fills `p`. False with `err` when it is not a Muse Glimmer pack, is malformed or has a layout this

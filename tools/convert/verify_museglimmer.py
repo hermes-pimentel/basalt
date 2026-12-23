@@ -11,7 +11,7 @@ an 8-bit pack): this file as a command, or tools/convert/convert.py --verify PAC
     the release's tensors, and every text and vision tensor of the release found in the pack;
   * with --drafter DIR (the pack carries dflash.*), the drafter release likewise: its file and config against the meta,
     every dflash.* tensor repeated from it, and every drafter tensor byte for byte;
-  * an 8-bit pack (text matrices MXFP8, rounded from BF16): the rounding repeated and compared byte for byte in the
+  * MXFP8 and grouped packs converted from BF16: the rounding repeated and compared byte for byte in the
     repeated conversion above, the norms as the release's bits; with --vision-from DIR (the pack carries v.*), that
     release's files and config against the meta and its tower's bits as an NVFP4 pack's.
 Writes nothing; returns True when everything agrees. Needs numpy.

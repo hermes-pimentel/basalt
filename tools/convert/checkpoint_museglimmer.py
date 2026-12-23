@@ -27,6 +27,9 @@ power-of-two scale per 32 values from their largest magnitude, E4M3 codes to nea
 stacked as `ffn_gate_up`, no `.scale` or `.input_scale`; norms BF16 as stored. Its vision tower is not rounded here: with
 --vision-from DIR it is the NVFP4 release's, byte for byte as above; without, the pack has none.
 
+With --mlp-bits the MLP instead uses symmetric integer weights scaled per 32 inputs. Embedding and head stay BF16,
+as do the attention projections unless --attention-int8 is set. Vision and drafter use the same sources as for MXFP8.
+
 Needs numpy.
 """
 from __future__ import annotations
