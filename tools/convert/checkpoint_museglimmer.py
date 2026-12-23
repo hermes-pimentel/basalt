@@ -173,7 +173,7 @@ class Geometry:
 def check_grouped_options(a, ap, checkpoint_model_type):
     if a.attention_int8 and not a.mlp_bits:
         ap.error("--attention-int8 requires --mlp-bits 6 or 8")
-    if a.mlp_bits and (not a.checkpoint or a.verify or checkpoint_model_type(Path(a.checkpoint)) != "muse_glimmer"):
+    if a.mlp_bits and (not a.checkpoint or a.verify or checkpoint_model_type(pathlib.Path(a.checkpoint)) != "muse_glimmer"):
         ap.error("--mlp-bits requires conversion of a Muse Glimmer --checkpoint")
 
 
