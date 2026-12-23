@@ -171,7 +171,7 @@ model::Result MuseGlimmerModel::split_fit(int64_t want, uint64_t vision_extra, u
     ctx_ = want;
     basalt::log::info("basalt museglimmer", "weights: %.2f GiB of %s over %d cards; context %lld x %d sessions",
                       (double) weight_bytes_ / (double) (1ull << 30),
-                      pack_.has_stq ? "STQ_PAIR1 + NVFP4" : pack_.mx8 ? "MXFP8" : "NVFP4 as the release stores them", cut_.cards(),
+                      pack_.has_stq ? "STQ_PAIR1 + NVFP4" : pack_.mx8 ? "MXFP8" : g.mlp_bits ? g.grouped_format() : "NVFP4 as the release stores them", cut_.cards(),
                       (long long) ctx_, n_sess);
     return {};
 }
